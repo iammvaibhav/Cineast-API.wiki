@@ -11,4 +11,7 @@ The default base URL for Cineast API is **{protocol}://{address}/{context}/{vers
 **context** is api  
 **version** is v1
 
-For this documentation, we'll assume Cineast server to be hosted locally at port 4567.
+## Notes
+* For this documentation, we'll assume Cineast server to be hosted locally at port 4567.
+* Sample requests are presented using cURL.
+* All responses will be in JSON format.
