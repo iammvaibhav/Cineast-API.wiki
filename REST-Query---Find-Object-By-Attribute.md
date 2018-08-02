@@ -4,6 +4,9 @@ Find the media object for the given attribute value.
 ## Request Description
 * attribute can be ```id```, ```name``` or ```path```.
 * value is the attribute value to look for.
+* ```id``` : Find object with given id.
+* ```name``` : Find object with given name.
+* ```path``` : Find object with given path.
 
 ## Example Request using cURL
 ```
