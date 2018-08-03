@@ -13,7 +13,7 @@ IdsModel : Object
 
 ## Example Request using cURL
 ```
-curl -X POST http://localhost:4567/api/v1/find/segments/by/id
+curl -X POST http://localhost:4567/api/v1/find/segments/by/id \
   -d '{
 	"ids": ["a_Y4N7mO4SWaRW5v5A_25", "a_Y4N7mO4SWaRW5v5A_1"]
       }'
