@@ -56,13 +56,11 @@ TAG | <ul><li>Must be a valid Data URI.</li><li>Format : "data:application/json;
 
 * QueryTerm Object ```categories```:
 
-The categories are the collection of features to search for. They can be found [here](https://github.com/vitrivr/cineast/blob/master/cineast.json). All the nodes in `features` block in `retriever` block are categories with subnodes being the the features belonging to that particular category.
+The categories are the collection of features to search for. They can be found [here](https://github.com/vitrivr/cineast/blob/master/cineast.json). All the nodes in `features` block in `retriever` block are categories with subnodes being the features belonging to that particular category.
 
 ## Example Request using cURL
 ```
-curl -X POST \
-  http://localhost:4567/api/v1/find/segments/similar \
-  -H 'Content-Type: application/json' \
+curl -X POST http://localhost:4567/api/v1/find/segments/similar \
   -d '{
    "containers":[
       {
