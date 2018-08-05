@@ -30,7 +30,7 @@ PingMessage : Object
 ```
 PingResponse: Object
 {
-  "status": Enum<PingStatus>
+  "status": PingStatus
   "messageType": "PING"
 }
 
