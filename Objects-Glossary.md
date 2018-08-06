@@ -287,7 +287,7 @@ An object received which contains ping status of the server.
 ```
 PingResponse : Object
 {
-  "status": PingStatus
+  "status": PingStatus,
   "messageType": "PING"
 }
 ```
@@ -303,3 +303,66 @@ PingStatus : Enum
   UNKNOWN, OK, ERROR
 }
 ```
+
+## MoreLikeThisQuery
+This object represents a MoreLikeThisQuery message, i.e. a request for a similarity-search.
+
+```
+MoreLikeThisQuery : Object
+{
+  "segmentId": String,
+  "categories": Array<String>,
+  "config": QueryConfig,
+  "messageType": "Q_MLT"
+}
+```
+* `segmentId` is the id of the segment for which more-like-this query is to be performed.
+* `categories` is the list of named feature categories that should be considered when doing More-Like-This.
+* `config` attribute is optional and can be supplied for additional query configurations.
+* `messageType` is always `Q_MLT`.
+
+## NeighboringSegmentQuery
+This object represents a NeighboringSegmentQuery message, i.e. a request for a neighbour-search.
+
+```
+NeighboringSegmentQuery : Object
+{
+  "segmentId": String,
+  "count": Int,
+  "config": QueryConfig,
+  "messageType": "Q_NESEG"
+}
+```
+* `segmentId` is the id of the segment for which neighbors should be retrieved.
+* `count` is the Number of neighbors that should be retrieved.
+* `config` attribute is optional and can be supplied for additional query configurations.
+* `messageType` is always `Q_NESEG`.
+
+## MetadataLookup
+This object represents a MetadataLookup message, i.e. a request for a metadata lookup.
+
+```
+MetadataLookup : Object
+{
+  "objectids": Array<String>,
+  "domains": Array<String>,
+  "messageType": "M_LOOKUP"
+}
+```
+* `objectids` is a list of object ID's for which metadata should be looked up.
+* `domains` is a list of metadata domains that should be considered. If empty, all domains are considered!
+* `messageType` is always `M_LOOKUP`.
+
+## MetadataQueryResult
+This object contains list of MultimediaMetadataDescriptors & is received as a part of Metadata Lookup results. 
+
+```
+{
+  "content": Array<MultimediaMetadataDescriptors>,
+  "queryId": String,
+  "messageType": "QR_METADATA"
+}
+```
+* `content` will be a list of MultimediaMetadataDescriptors.
+* `queryId` will be same as what was in the request if specified or else will be randomly generated.
+* `messageType` will always be `QR_METADATA`.
