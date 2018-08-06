@@ -357,6 +357,7 @@ MetadataLookup : Object
 This object contains list of MultimediaMetadataDescriptors & is received as a part of Metadata Lookup results. 
 
 ```
+MetadataQueryResult : Object
 {
   "content": Array<MultimediaMetadataDescriptors>,
   "queryId": String,
@@ -365,4 +366,44 @@ This object contains list of MultimediaMetadataDescriptors & is received as a pa
 ```
 * `content` will be a list of MultimediaMetadataDescriptors.
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `messageType` will always be `QR_METADATA`.
+* `messageType` is always `QR_METADATA`.
+
+## QueryError
+This object is receieved if an error occurs during retrieval.
+
+```
+QueryError : Object
+{
+  "queryId": String,
+  "message": String,
+  "messageType": "QR_ERROR"
+}
+```
+* `queryId` will be same as what was in the request if specified or else will be randomly generated.
+* `message` is the error message.
+* `messageType` is always `QR_ERROR`.
+
+## StartSessionMessage
+Message to be sent when starting a session.
+
+```
+StartSessionMessage : Object
+{
+  "credentials": Credentials
+}
+```
+* `credentials` is the credentials of an added user in cineast.
+
+## Credentials
+credentials of an added user in cineast
+
+```
+Credentials : Object
+{
+  "username": String,
+  "password": String
+}
+```
+* `username` is the username of the added user in cineast.
+* `password` is the corresponding password of the added user in cineast.
+
