@@ -1,5 +1,5 @@
 ## GET /api/v1/session/end/{id}
-Start a session
+End a session
 
 ## Request Description
 * `id` is the session id of the session to end.
