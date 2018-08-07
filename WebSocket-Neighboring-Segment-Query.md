@@ -2,10 +2,10 @@
 `Q_NESEG`
 
 ## Description
-Makes a lookup for the [`SegmentDescriptors`](https://github.com/iammvaibhav/Cineast-API/wiki/Objects-Glossary#segmentdescriptor) that are neighbors of the provided segment ID.
+Make a lookup for the [`SegmentDescriptors`](Objects-Glossary#segmentdescriptor) that are neighbors of the provided segment ID.
 
 ## Request Description
-* <code><a href="https://github.com/iammvaibhav/Cineast-API/wiki/Objects-Glossary#neighboringsegmentquery">NeighboringSegmentQuery</a></code> message is to be sent.
+* [`NeighboringSegmentQuery`](Objects-Glossary#neighboringsegmentquery) message is to be sent.
 
 
 ## Example Request Message
@@ -38,4 +38,4 @@ Makes a lookup for the [`SegmentDescriptors`](https://github.com/iammvaibhav/Cin
 
 ## Response Description
 * 3 messages will be recieved in the order - [`QueryStart`](Objects-Glossary#querystart), [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult) followed by [`QueryEnd`](Objects-Glossary#queryend).
-* Neighboring Segment result will be in [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult).
+* Neighboring Segment result will be in [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult) message.
