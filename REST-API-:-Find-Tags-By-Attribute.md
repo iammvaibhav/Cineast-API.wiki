@@ -15,7 +15,7 @@ curl -X GET http://localhost:4567/api/v1/find/tags/by/id/i_FmTdNWGCZwtF9efh
 ```
 
 ## Example Response
-```
+```json
 [
     {
         "id": "i_FY2grSrjXYT7JJcN",
@@ -26,5 +26,5 @@ curl -X GET http://localhost:4567/api/v1/find/tags/by/id/i_FmTdNWGCZwtF9efh
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the tag objects.
+* Response will be a JSON Array containing all the result tags of type [`TAG`](Objects-Glossary#tag).
 * If no tag is found for given attribute value, null is returned as a single object in JSON Array ```[ null ]```.
