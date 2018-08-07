@@ -9,7 +9,7 @@ MultimediaObjectDescriptor : Object
   "objectId": String,
   "name": String,
   "path": String,
-  "mediatype": <a href="https://github.com/iammvaibhav/Cineast-API/wiki/_new#mediatype">MediaType</a>,
+  "mediatype": <a href="Objects-Glossary#mediatype">MediaType</a>,
   "contentURL": String
 }
 </pre>
