@@ -10,7 +10,7 @@ curl -X GET http://localhost:4567/api/v1/find/metadata/by/id/i_FmTdNWGCZwtF9efh
 ```
 
 ## Example Response
-```
+```json
 [
     {
         "objectId": "i_FmTdNWGCZwtF9efh",
@@ -28,7 +28,6 @@ curl -X GET http://localhost:4567/api/v1/find/metadata/by/id/i_FmTdNWGCZwtF9efh
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the metadata objects.
-* If id is not found then the response will be an empty array.
-* If id is found but no metadata then there will be one object in response with ```objectId``` equal to id, and ```domain```, ```key```, ```value``` will be empty strings. 
-* Domain value tells the metadata domain (e.g. EXIF, IPTC, DC...)
+* Response will be a JSON Array containing all the result metadata objects of type [`MultimediaObjectDescriptor`](Objects-Glossary#multimediametadatadescriptor).
+* If `id` is not found then the response will be an empty array.
+* If `id` is found but no metadata then there will be one object in response with `objectId` equal to id, and ```domain```, ```key```, ```value``` will be empty strings. 
