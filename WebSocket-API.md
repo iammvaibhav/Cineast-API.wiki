@@ -11,8 +11,8 @@ ws://localhost:4567/api/v1/websocket
 
 ## Messages
 Cineast currently supports 5 types of query/lookup messages via WebSocket API. They are:
-* [Status Check](WebSocket-Ping-Server): Ping the server to get the server status.
-* [Similarity Query](WebSocket-Similarity-Query): Perform a similarity query.
-* [More-Like-This Query](WebSocket-More-Like-This-Query): Perform a more-like-this query.
-* [Neighbouring Query](WebSocket-Neighboring-Segment-Query): Perform a neighboring segment query.
-* [Metadata Lookup](WebSocket-Metadata-Lookup): Perform metadata lookup.
+* [[Status Check|WebSocket-API-:-Ping-Server]]: Ping the server to get the server status.
+* [[Similarity Query|WebSocket-API-:-Similarity-Query]]: Perform a similarity query.
+* [[More-Like-This Query|WebSocket-API-:-More-Like-This-Query]]: Perform a more-like-this query.
+* [[Neighbouring Query|WebSocket-API-:-Neighboring-Segment-Query]]: Perform a neighboring segment query.
+* [[Metadata Lookup|WebSocket-API-:-Metadata-Lookup]]: Perform metadata lookup.
