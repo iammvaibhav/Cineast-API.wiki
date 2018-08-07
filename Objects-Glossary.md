@@ -407,3 +407,52 @@ Credentials : Object
 * `username` is the username of the added user in cineast.
 * `password` is the corresponding password of the added user in cineast.
 
+## SessionState
+Contains the state of a session
+
+```
+SessionState : Object
+{
+  "id": String,
+  "validUntil": Long,
+  "type": SessionType
+}
+
+```
+* `id` is the session id.
+* `validUntil` tells till when the session is valid.
+* `type` tells the type of session.
+
+## SessionType
+An enum which tells the type of the session.
+
+```
+SessionType : Enum
+{
+  UNAUTHENTICATED, USER, ADMIN
+}
+```
+
+## ExtractionContainerMessage
+A message containing the items to be extracted.
+
+```
+ExtractionContainerMessage : Object
+{
+  "items": Array<ExtractionItemContainer>
+}
+```
+* `items` is a list of `ExtractionItemContainers` containing details about objects to be extracted.
+
+## ExtractionItemContainer
+An `ExtractionItemContainer` contains all information for ONE item which is supposed to be extracted. A container MUST contain a path linking to the item to be extracted. The corresponding object MUST contain the mediaType so an item can be handed out to different extractionhandlers.
+
+```
+ExtractionItemContainer : Object
+{
+  "object": MultimediaObjectDescriptor,
+  "metadata": Array<MultimediaMetadataDescriptor>
+}
+```
+* `object` contains details about the item to be extracted.
+* `metadata` to be associated with the object.
