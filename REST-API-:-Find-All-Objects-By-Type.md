@@ -10,7 +10,7 @@ curl -X GET http://localhost:4567/api/v1/find/objects/all/IMAGE
 ```
 
 ## Example Response
-```
+```json
 [
     {
         "objectId": "i_A4sdAf4Wy89TQ84I",
@@ -44,7 +44,7 @@ curl -X GET http://localhost:4567/api/v1/find/objects/all/IMAGE
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the object results.
+* Response will be a JSON Array containing all the object results of type [`MultimediaObjectDescriptor`](Objects-Glossary#multimediaobjectdescriptor).
 
 ## Note
 * Current implementation is broken in the sense that it ignores the type value & returns all the objects of all types.
