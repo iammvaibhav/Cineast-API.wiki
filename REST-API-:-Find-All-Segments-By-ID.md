@@ -10,7 +10,7 @@ curl -X GET http://localhost:4567/api/v1/find/segments/all/object/i_FmTdNWGCZwtF
 ```
 
 ## Example Response
-```
+```json
 [
     {
         "segmentId": "i_FmTdNWGCZwtF9efh_1",
@@ -26,9 +26,7 @@ curl -X GET http://localhost:4567/api/v1/find/segments/all/object/i_FmTdNWGCZwtF
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the segments.
+* Response will be a JSON Array containing result segments of type [`SegmentDescriptor`](Objects-Glossary#segmentdescriptor).
+
+## Errors
 * If ```id``` is not found then the response will be an empty array.
-* ```start``` & ```end``` gives the start & end frame of a segment (both inclusive) wherever applicable else they will be 0.
-* ```startabs``` & ```endabs``` gives the start & end time (in s) of a segment wherever applicable else they will be 0.
-* ```sequenceNumber``` as the name suggests, tells the sequence number of the segment.
-* ```count```, for video gives the number of video frames for the segment.
