@@ -188,7 +188,7 @@ QueryStart : Object
 * `messageType` will always be `QR_START`.
 
 ## SegmentQueryResult
-This object contains list of SegmentDescriptors & is received as a part of similarity query results.
+This object contains list of SegmentDescriptors & is received as a part of query results.
 
 ```
 SegmentQueryResult : Object
@@ -203,7 +203,7 @@ SegmentQueryResult : Object
 * `messageType` will always be `QR_SEGMENT`.
 
 ## ObjectQueryResult
-This object contains list of MultimediaObjectDescriptors & is received as a part of similarity query results.
+This object contains list of MultimediaObjectDescriptors & is received as a part of query results.
 
 ```
 ObjectQueryResult : Object
@@ -218,7 +218,7 @@ ObjectQueryResult : Object
 * `messageType` will always be `QR_OBJECT`.
 
 ## SimilarityQueryResult
-This object contains list of SegmentWeights & is received as a part of similarity query results.
+This object contains a list of SegmentWeights & is received as a part of query results.
 
 ```
 SimilarityQueryResult : Object
@@ -231,11 +231,11 @@ SimilarityQueryResult : Object
 ```
 * `content` will be a list of SegmentWeight.
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `category` is the category for which this similarity query result is.
+* `category` is the category for which this query result is.
 * `messageType` will always be `QR_SIMILARITY`.
 
 ## SegmentWeight
-It contains a segment's matched value for a similarity query.
+It contains a segment's matched value for a query.
 
 ```
 SegmentWeight : Object
@@ -245,7 +245,7 @@ SegmentWeight : Object
 }
 ```
 * `key` is the segment id for which this object contains matched value.
-* `value` is the matched value for the similarity query.
+* `value` is the matched value for the query.
 
 ## QueryEnd
 This object is received at the end of query results when using WebSockets.
