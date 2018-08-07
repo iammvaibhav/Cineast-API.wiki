@@ -2,14 +2,7 @@
 Find all the media objects with the given ids in the body.
 
 ## Request Description
-* This request expects a JSON Object containing a list of all ids to search object details of and its model `IdsModel` is described below.
-```
-IdsModel : Object
-{
-  "ids": Array<String>
-}
-```
-* The `ids` attribute is a JSON array containing all the object ID to search segment object details of.
+* This request expects a JSON Object of type [`IdList`](Objects-Glossary#idlist) which contains a list of all object ids to search the metadata of.
 
 ## Example Request using cURL
 ```
@@ -40,4 +33,4 @@ curl -X POST http://localhost:4567/api/v1/find/objects/by/id \
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the object results.
+* Response will be a JSON Array containing all the result objects of type [`MultimediaObjectDescriptor`](Objects-Glossary#multimediaobjectdescriptor).
