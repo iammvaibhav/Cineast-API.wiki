@@ -1,5 +1,5 @@
 * Home
-  * [Overview](#overview)
+  * [Overview](https://github.com/iammvaibhav/Cineast-API/wiki#overview)
 * API
   * [REST](REST-API)
   * [WebSocket](WebSocket-API)
