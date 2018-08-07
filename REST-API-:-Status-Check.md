@@ -7,7 +7,7 @@ curl -X GET http://localhost:4567/api/v1/status
 ```
 
 ## Example Response
-```
+```json
 {
     "status": "UNKNOWN",
     "messageType": "PING"
@@ -15,5 +15,4 @@ curl -X GET http://localhost:4567/api/v1/status
 ```
 
 ## Response Description
-* Status can be ```UNKNOWN```, ```OK``` or ```ERROR```
-* messageType is ```PING```
+* Response will be of type [`PingResponse`](Objects-Glossary#pingresponse) and will contain the status.
