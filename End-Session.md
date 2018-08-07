@@ -10,7 +10,7 @@ curl -X GET http://localhost:4567/api/v1/session/end/51ce1e7e-e611-4748-994a-057
 ```
 
 ## Example Response
-```
+```json
 {
     "validUntil": -1,
     "type": "UNAUTHENTICATED",
