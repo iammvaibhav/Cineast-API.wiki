@@ -1,5 +1,5 @@
 ## Message Type
-`M_LOOKUP`
+[`M_LOOKUP`](Message-Type-Glossary#m_lookup)
 
 ## Description
 Make a lookup for the [`MultimediaMetadataDescriptors`](Objects-Glossary#multimediaobjectdescriptor) for the requested objects
