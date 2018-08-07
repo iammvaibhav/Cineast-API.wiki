@@ -21,7 +21,7 @@ Describes that a message is of type [`MoreLikeThisQuery`](Objects-Glossary#morel
 Describes that a message is of type [`NeighboringSegmentQuery`](Objects-Glossary#neighboringsegmentquery). This message is used to query for more segments which are neighbors of the segment provided in the object.
 
 ## M_LOOKUP
-**Metadata Lookup Query**
+**Metadata Lookup**
 
 Describes that a message is of type [`MetadataLookup`](Objects-Glossary#metadatalookup). This message is used to lookup for metadata of the provided object ids.
 
