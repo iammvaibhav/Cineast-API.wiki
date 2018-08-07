@@ -1,5 +1,5 @@
 * Home
-  * [Overview](../../../wiki#overview)
+  * [Overview](wiki#overview)
 * API
   * [REST](REST-API)
   * [WebSocket](WebSocket-API)
