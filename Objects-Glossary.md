@@ -456,3 +456,16 @@ ExtractionItemContainer : Object
 ```
 * `object` contains details about the item to be extracted.
 * `metadata` to be associated with the object.
+
+## SimilarityResult
+Contains similarity query results.
+
+```
+SimilarityResult : Object
+{
+  "categories": Array<String>,
+  "results": Array<SimilarityQueryResult>
+}
+```
+* `categories` will contain all the categories queried.
+* `results` is a list of SimilarityQueryResults containing results of similarity query.
