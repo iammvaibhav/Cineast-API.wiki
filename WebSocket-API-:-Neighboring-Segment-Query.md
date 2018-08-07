@@ -1,5 +1,5 @@
 ## Message Type
-`Q_NESEG`
+[`Q_NESEG`](Message-Type-Glossary#q_neseg)
 
 ## Description
 Make a lookup for the [`SegmentDescriptors`](Objects-Glossary#segmentdescriptor) that are neighbors of the provided segment ID.
