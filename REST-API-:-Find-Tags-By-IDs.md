@@ -2,14 +2,7 @@
 Find all the Tags with the given ids in the body.
 
 ## Request Description
-* This request expects a JSON Object containing a list of all ids to search the Tags of and its model `IdsModel` is described below.
-```
-IdsModel : Object
-{
-  "ids": Array<String>
-}
-```
-* The `ids` attribute is a JSON array containing all the object ID to search Tags of.
+* This request expects a JSON Object of type [`IdList`](Objects-Glossary#idlist) which contains a list of all object ids to search the tags of.
 
 ## Example Request using cURL
 ```
@@ -20,7 +13,7 @@ curl -X POST http://127.0.0.1:4567/api/v1/find/tags/by/id \
 ```
 
 ## Example Response
-```
+```json
 [
     {
         "id": "i_FY2grSrjXYT7JJcN",
@@ -31,5 +24,5 @@ curl -X POST http://127.0.0.1:4567/api/v1/find/tags/by/id \
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the tag objects.
+* Response will be a JSON Array containing all the result tags of type [`TAG`](Objects-Glossary#tag).
 * If no tag is found for given attribute value, null is returned as a single object in JSON Array ```[ null ]```.
