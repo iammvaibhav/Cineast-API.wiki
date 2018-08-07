@@ -139,3 +139,6 @@ Executes the similarity-query based on the [`QueryComponent`](Objects-Glossary#q
 * [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult) in a message group will have details about the segments matched within that category in [`SegmentDescriptor`](Objects-Glossary#segmentdescriptor) objects.
 * [`ObjectQueryResult`](Objects-Glossary#objectqueryresult) in a message group will have details about the objects for all the segments in [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult) in [`MultimediaObjectDescriptor`](Objects-Glossary#multimediaobjectdescriptor) objects.
 * [`SimilarityQueryResult`](Objects-Glossary#similarityqueryresult) in a message group will have details about all the segments along with their matched value & the `category` of this message group.
+
+## Errors
+If any error occurs, a [`QueryError`](Objects-Glossary#queryerror) object is received.
