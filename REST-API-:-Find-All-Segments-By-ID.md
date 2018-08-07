@@ -27,6 +27,4 @@ curl -X GET http://localhost:4567/api/v1/find/segments/all/object/i_FmTdNWGCZwtF
 
 ## Response Description
 * Response will be a JSON Array containing result segments of type [`SegmentDescriptor`](Objects-Glossary#segmentdescriptor).
-
-## Errors
 * If ```id``` is not found then the response will be an empty array.
