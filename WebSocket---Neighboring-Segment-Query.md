@@ -38,6 +38,4 @@ Makes a lookup for the [`SegmentDescriptors`](https://github.com/iammvaibhav/Cin
 
 ## Response Description
 * 3 messages will be recieved in the order - <code><a href="https://github.com/iammvaibhav/Cineast-API/wiki/Objects-Glossary#querystart">QueryStart</a></code>, <code><a href="https://github.com/iammvaibhav/Cineast-API/wiki/Objects-Glossary#segmentqueryresult">SegmentQueryResult</a></code> followed by <code><a href="https://github.com/iammvaibhav/Cineast-API/wiki/Objects-Glossary#queryend">QueryEnd</a></code>.
-* Neighboring Segment result will be in <code><a href="https://github.com/iammvaibhav/Cineast-API/wiki/Objects-Glossary#segmentqueryresult">SegmentQueryResult</a></code>.
-
-[`Link Text`](Objects-Glossary#queryterm)
+* Neighboring Segment result will be in [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult).
