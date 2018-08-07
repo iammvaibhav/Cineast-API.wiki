@@ -27,7 +27,5 @@ curl -X GET http://localhost:4567/api/v1/find/object/by/id/i_iG9qUCIPLRWr8zvY
 ```
 
 ## Response Description
-* Response will be a JSON Array with only one result.
-* If no result is found then objectId, name & path will be empty strings, mediatype will be UNKNOWN & contentURL will be the path to base directory.
-* mediatype can be ```IMAGE```, ```VIDEO```, ```AUDIO```, ```MODEL3D``` or ```UNKNOWN```.
-* contentURL is the path to the resource object.
+* Response will be a JSON Array with only one result of type [`MultimediaObjectDescriptor`](Objects-Glossary#multimediaobjectdescriptor).
+* If no result is found then `objectId`, `name` & `path` will be empty strings, `mediatype` will be `UNKNOWN` & `contentURL` will be the path to base directory.
