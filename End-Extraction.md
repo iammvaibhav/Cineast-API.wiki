@@ -11,7 +11,7 @@ curl -X POST http://localhost:4567/api/v1/session/extract/end \
 ```
 
 ## Example Response
-```
+```json
 {
     "validUntil": -1,
     "type": "UNAUTHENTICATED",
