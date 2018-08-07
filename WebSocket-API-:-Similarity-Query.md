@@ -1,5 +1,5 @@
 ## Message Type
-`Q_SIM`
+[`Q_SIM`](Message-Type-Glossary#q_sim)
 
 ## Description
 Executes the similarity-query based on the [`QueryComponent`](Objects-Glossary#querycomponent) objects provided in the [`SimilarityQuery`](Objects-Glossary#similarityquery).
