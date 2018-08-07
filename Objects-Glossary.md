@@ -90,42 +90,43 @@ IdList : Object
 ## SimilarityQuery
 This object represents a similarity-query message, i.e. a request for a similarity-search.
 
-```
+<pre>
 SimilarityQuery : Object
 {
-  "containers": Array<QueryComponent>,
-  "config": QueryConfig
+  "containers": Array&lt;<a href="Objects-Glossary#querycomponent">QueryComponent</a>&gt;,
+  "config": <a href="Objects-Glossary#queryconfig">QueryConfig</a>,
+  "messageType": "<a href="Message-Type-Glossary#q_sim">Q_SIM</a>"
 }
-```
-* `containers` is a list of QueryComponents.
+</pre>
+* `containers` is a list of [`QueryComponents`](Objects-Glossary#querycomponent).
 * `config` attribute is optional and can be supplied for additional query configurations.
 
 ## QueryComponent
-It represents a query container with multiple QueryTerms.
+It represents a query container with multiple [`QueryTerms`](Objects-Glossary#queryterm).
 
-```
+<pre>
 QueryComponent : Object
 {
-  "terms": Array<QueryTerm>
+  "terms": Array&lt;<a href="Objects-Glossary#queryterm">QueryTerm</a>&gt;
 }
-```
-* `terms` is a list of QueryTerms.
+</pre>
+* `terms` is a list of [`QueryTerms`](Objects-Glossary#queryterm).
 
 ## QueryTerm
-It represents a particular query term in a QueryComponent.
+It represents a particular query term in a [`QueryComponent`](Objects-Glossary#querycomponent).
 
-```
+<pre>
 QueryTerm : Object
 {
-  "type": QueryTermType
-  "data": String
-  "categories": Array<String>
+  "type": <a href="Objects-Glossary#querytermtype">QueryTermType</a>,
+  "data": String,
+  "categories": Array&lt;String&gt;
 }
-```
-* type is a QueryTermType which tells the type of query term.
+</pre>
+* type is a [`QueryTermType`](Objects-Glossary#querytermtype) which tells the type of query term.
 * QueryTerm Object ```data``` format:
 
-QueryTermType | data
+[`QueryTermType`](Objects-Glossary#querytermtype) | data
 --- | ---
 IMAGE | <ul><li>Must be a valid Data URI.</li><li>Format : "data:image/png;base64,**base64String**".</li><li>**base64String** to be replaced with actual image base64 data.</li></ul>
 AUDIO | <ul><li>Must be a valid Data URI.</li><li>Format : "data:audio/wav;base64,**base64String**".</li><li>**base64String** to be replaced with actual audio3 base64 data.</li><li>Only wav audio is currently supported.</li><li>Audio settings **must** be 22050Hz sample rate, Mono channel, 16bit PCM.</li></ul>
@@ -153,86 +154,86 @@ QueryTermType : Enum
 ## QueryConfig
 A configuration object which is used to tune query.
 
-```
+<pre>
 QueryConfig : Object
 {
   "queryId": String
-  "hints": Array<Hints>
+  "hints": Array&lt;<a href="Objects-Glossary#hints">Hints</a>&gt;
 }
-```
+</pre>
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `hints` is a list of Hints supplied to tune query.
+* `hints` is a list of [`Hints`](Objects-Glossary#hints) supplied to tune query.
 
 ## Hints
-hints used in QueryConfig for tuning the query.
+hints used in [`QueryConfig`](Objects-Glossary#queryconfig) for tuning the query.
 
 ```
 Hints : Enum {
   exact, inexact, lsh, ecp, mi, pq, sh, va, vaf, vav, sequential, empirical
 }
 ```
-* `config` attribute in `SimilarityQuery`, `queryId` & `hints` in `QueryConfig` are optional and can be omitted.
+* `config` attribute in [`SimilarityQuery`](Objects-Glossary#similarityquery), `queryId` & `hints` in [`QueryConfig`](Objects-Glossary#queryconfig) are optional and can be omitted.
 
 
 ## QueryStart
 This object is received at the start of query results when using WebSockets.
 
-```
+<pre>
 QueryStart : Object
 {
   "queryId": String,
-  "messageType": "QR_START"
+  "messageType": "<a href="Message-Type-Glossary#qr_start">QR_START</a>"
 }
-```
+</pre>
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `messageType` will always be `QR_START`.
+* `messageType` will always be [`QR_START`](Message-Type-Glossary#qr_start).
 
 ## SegmentQueryResult
-This object contains list of SegmentDescriptors & is received as a part of query results.
+This object contains list of [`SegmentDescriptors`](Objects-Glossary#segmentdescriptor) & is received as a part of query results.
 
-```
+<pre>
 SegmentQueryResult : Object
 {
-  "content": Array<SegmentDescriptor>,
+  "content": Array&lt;<a href="Objects-Glossary#segmentdescriptor">SegmentDescriptor</a>&gt;,
   "queryId": String,
-  "messageType": "QR_SEGMENT"
+  "messageType": "<a href="Message-Type-Glossary#qr_segment">QR_SEGMENT</a>"
 }
-```
-* `content` will be a list of SegmentDescriptors.
+</pre>
+* `content` will be a list of [`SegmentDescriptors`](Objects-Glossary#segmentdescriptor").
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `messageType` will always be `QR_SEGMENT`.
+* `messageType` will always be [`QR_SEGMENT`](Message-Type-Glossary#qr_segment).
 
 ## ObjectQueryResult
-This object contains list of MultimediaObjectDescriptors & is received as a part of query results.
+This object contains list of [`MultimediaObjectDescriptors`](Objects-Glossary#multimediaobjectdescriptor) & is received as a part of query results.
 
-```
+<pre>
 ObjectQueryResult : Object
 {
-  "content": Array<MultimediaObjectDescriptor>,
+  "content": Array&lt;<a href="Objects-Glossary#multimediaobjectdescriptor">MultimediaObjectDescriptor</a>&gt;,
   "queryId": String,
-  "messageType": "QR_OBJECT"
+  "messageType": "<a href="Message-Type-Glossary#qr_object">QR_OBJECT</a>"
 }
-```
-* `content` will be a list of MultimediaObjectDescriptors.
+</pre>
+* `content` will be a list of [`MultimediaObjectDescriptors`](Objects-Glossary#multimediaobjectdescriptor).
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `messageType` will always be `QR_OBJECT`.
+* `messageType` will always be [`QR_OBJECT`](Message-Type-Glossary#qr_object).
 
 ## SimilarityQueryResult
-This object contains a list of SegmentWeights & is received as a part of query results.
+This object contains a list of [`SegmentWeights`](Objects-Glossary#segmentweight) & is received as a part of query results.
 
-```
+<pre>
 SimilarityQueryResult : Object
 {
-  "content": Array<SegmentWeight>,
+  "content": Array&lt;<a href="Objects-Glossary#segmentweight">SegmentWeight</a>&gt;,
   "category: String,
   "queryId": String,
-  "messageType": "QR_SIMILARITY"
+  "messageType": "<a href="Message-Type-Glossary#qr_similarity">QR_SIMILARITY</a>"
 }
-```
-* `content` will be a list of SegmentWeight.
+</pre>
+* `content` will be a list of [`SegmentWeight`](Objects-Glossary#segmentweight).
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
 * `category` is the category for which this query result is.
-* `messageType` will always be `QR_SIMILARITY`.
+* `messageType` will always be [`QR_SIMILARITY`](Message-Type-Glossary#qr_similarity).
 
 ## SegmentWeight
 It contains a segment's matched value for a query.
@@ -250,15 +251,15 @@ SegmentWeight : Object
 ## QueryEnd
 This object is received at the end of query results when using WebSockets.
 
-```
+<pre>
 QueryEnd : Object
 {
   "queryId": String,
-  "messageType": "QR_END"
+  "messageType": "<a href="Message-Type-Glossary#qr_end">QR_END</a>"
 }
-```
+</pre>
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `messageType` will always be `QR_END`.
+* `messageType` will always be [`QR_END`](Message-Type-Glossary#qr_end).
 
 ## MediaType
 An Enum, the value of which tells the type of media an object is
@@ -273,26 +274,26 @@ MediaType : Enum
 ## PingRequest
 An object to be sent to ping the server
 
-```
+<pre>
 PingRequest : Object
 {
-  "messageType": "PING"
+  "messageType": "<a href="Message-Type-Glossary#ping">PING</a>"
 }
-```
-* `messageType` is always `PING` to specify it's a ping request.
+</pre>
+* `messageType` is always [`PING`](Message-Type-Glossary#ping) to specify it's a ping request.
 
 ## PingResponse
 An object received which contains ping status of the server.
 
-```
+<pre>
 PingResponse : Object
 {
-  "status": PingStatus,
-  "messageType": "PING"
+  "status": <a href="Objects-Glossary#pingstatus">PingStatus</a>,
+  "messageType": "<a href="Message-Type-Glossary#ping">PING</a>"
 }
-```
+</pre>
 * `status` tells the ping result of the server.
-* `messageType` is always `PING`.
+* `messageType` is always [`PING`](Message-Type-Glossary#ping).
 
 ## PingStatus
 An enum which specifies the all the ping status of the server.
@@ -305,93 +306,93 @@ PingStatus : Enum
 ```
 
 ## MoreLikeThisQuery
-This object represents a MoreLikeThisQuery message, i.e. a request for a similarity-search.
+This object represents a MoreLikeThisQuery message, i.e. a request for search more like the provided segment.
 
-```
+<pre>
 MoreLikeThisQuery : Object
 {
   "segmentId": String,
   "categories": Array<String>,
-  "config": QueryConfig,
-  "messageType": "Q_MLT"
+  "config": <a href="Objects-Glossary#queryconfig">QueryConfig</a>,
+  "messageType": "<a href="Message-Type-Glossary#q_mlt">Q_MLT</a>"
 }
-```
+</pre>
 * `segmentId` is the id of the segment for which more-like-this query is to be performed.
 * `categories` is the list of named feature categories that should be considered when doing More-Like-This.
 * `config` attribute is optional and can be supplied for additional query configurations.
-* `messageType` is always `Q_MLT`.
+* `messageType` is always [`Q_MLT`](Message-Type-Glossary#q_mlt).
 
 ## NeighboringSegmentQuery
 This object represents a NeighboringSegmentQuery message, i.e. a request for a neighbour-search.
 
-```
+<pre>
 NeighboringSegmentQuery : Object
 {
   "segmentId": String,
   "count": Int,
-  "config": QueryConfig,
-  "messageType": "Q_NESEG"
+  "config": <a href="Objects-Glossary#queryconfig">QueryConfig</a>,
+  "messageType": "<a href="Message-Type-Glossary#q_neseg">Q_NESEG</a>"
 }
-```
+</pre>
 * `segmentId` is the id of the segment for which neighbors should be retrieved.
 * `count` is the Number of neighbors that should be retrieved.
 * `config` attribute is optional and can be supplied for additional query configurations.
-* `messageType` is always `Q_NESEG`.
+* `messageType` is always `<a href="Message-Type-Glossary#q_neseg">Q_NESEG</a>`.
 
 ## MetadataLookup
 This object represents a MetadataLookup message, i.e. a request for a metadata lookup.
 
-```
+<pre>
 MetadataLookup : Object
 {
-  "objectids": Array<String>,
-  "domains": Array<String>,
-  "messageType": "M_LOOKUP"
+  "objectids": Array&lt;String&gt;,
+  "domains": Array&lt;String&gt;,
+  "messageType": "<a href="Message-Type-Glossary#m_lookup">M_LOOKUP</a>"
 }
-```
+</pre>
 * `objectids` is a list of object ID's for which metadata should be looked up.
 * `domains` is a list of metadata domains that should be considered. If empty, all domains are considered!
-* `messageType` is always `M_LOOKUP`.
+* `messageType` is always [`M_LOOKUP`](Message-Type-Glossary#m_lookup).
 
 ## MetadataQueryResult
-This object contains list of MultimediaMetadataDescriptors & is received as a part of Metadata Lookup results. 
+This object contains list of [`MultimediaMetadataDescriptors`](Objects-Glossary#multimediametadatadescriptor) & is received as a part of [`MetadataLookup`](Objects-Glossary#metadatalookup) results. 
 
-```
+<pre>
 MetadataQueryResult : Object
 {
-  "content": Array<MultimediaMetadataDescriptors>,
+  "content": Array&lt;<a href="Objects-Glossary#multimediametadatadescriptor">MultimediaMetadataDescriptors</a>&gt;,
   "queryId": String,
-  "messageType": "QR_METADATA"
+  "messageType": "<a href="Message-Type-Glossary#qr_metadata">QR_METADATA</a>"
 }
-```
-* `content` will be a list of MultimediaMetadataDescriptors.
+</pre>
+* `content` will be a list of [`MultimediaMetadataDescriptors`](Objects-Glossary#multimediametadatadescriptor).
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
-* `messageType` is always `QR_METADATA`.
+* `messageType` is always [`QR_METADATA`](Message-Type-Glossary#qr_metadata).
 
 ## QueryError
 This object is receieved if an error occurs during retrieval.
 
-```
+<pre>
 QueryError : Object
 {
   "queryId": String,
   "message": String,
-  "messageType": "QR_ERROR"
+  "messageType": "<a href="Message-Type-Glossary#qr_error">QR_ERROR</a>"
 }
-```
+</pre>
 * `queryId` will be same as what was in the request if specified or else will be randomly generated.
 * `message` is the error message.
-* `messageType` is always `QR_ERROR`.
+* `messageType` is always [`QR_ERROR`](Message-Type-Glossary#qr_error).
 
 ## StartSessionMessage
 Message to be sent when starting a session.
 
-```
+<pre>
 StartSessionMessage : Object
 {
-  "credentials": Credentials
+  "credentials": <a href="Objects-Glossary#credentials">Credentials</a>
 }
-```
+</pre>
 * `credentials` is the credentials of an added user in cineast.
 
 ## Credentials
@@ -410,15 +411,14 @@ Credentials : Object
 ## SessionState
 Contains the state of a session
 
-```
+<pre>
 SessionState : Object
 {
   "id": String,
   "validUntil": Long,
-  "type": SessionType
+  "type": <a href="Objects-Glossary#sessiontype">SessionType</a>
 }
-
-```
+</pre>
 * `id` is the session id.
 * `validUntil` tells till when the session is valid.
 * `type` tells the type of session.
@@ -436,36 +436,36 @@ SessionType : Enum
 ## ExtractionContainerMessage
 A message containing the items to be extracted.
 
-```
+<pre>
 ExtractionContainerMessage : Object
 {
-  "items": Array<ExtractionItemContainer>
+  "items": Array&lt;<a href="Objects-Glossary#extractionitemcontainer">ExtractionItemContainer</a>&gt;
 }
-```
-* `items` is a list of `ExtractionItemContainers` containing details about objects to be extracted.
+</pre>
+* `items` is a list of [`ExtractionItemContainers`](Objects-Glossary#extractionitemcontainer) containing details about objects to be extracted.
 
 ## ExtractionItemContainer
 An `ExtractionItemContainer` contains all information for ONE item which is supposed to be extracted. A container MUST contain a path linking to the item to be extracted. The corresponding object MUST contain the mediaType so an item can be handed out to different extractionhandlers.
 
-```
+<pre>
 ExtractionItemContainer : Object
 {
-  "object": MultimediaObjectDescriptor,
-  "metadata": Array<MultimediaMetadataDescriptor>
+  "object": <a href="Objects-Glossary#multimediaobjectdescriptor">MultimediaObjectDescriptor</a>,
+  "metadata": Array&lt;<a href="Objects-Glossary#multimediametadatadescriptor">MultimediaMetadataDescriptor</a>&gt;
 }
-```
+</pre>
 * `object` contains details about the item to be extracted.
 * `metadata` to be associated with the object.
 
 ## SimilarityResult
 Contains similarity query results.
 
-```
+<pre>
 SimilarityResult : Object
 {
-  "categories": Array<String>,
-  "results": Array<SimilarityQueryResult>
+  "categories": Array&lt;String&gt;,
+  "results": Array&lt;<a href="Objects-Glossary#similarityqueryresult">SimilarityQueryResult</a>&gt;
 }
-```
+</pre>
 * `categories` will contain all the categories queried.
-* `results` is a list of SimilarityQueryResults containing results of similarity query.
+* `results` is a list of [`SimilarityQueryResults`](Objects-Glossary#similarityqueryresult) containing results of similarity query.
