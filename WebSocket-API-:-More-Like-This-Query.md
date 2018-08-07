@@ -1,5 +1,5 @@
 ## Message Type
-`Q_MLT`
+[`Q_MLT`](Message-Type-Glossary#q_mlt)
 
 ## Description
 Search for more segments which are like provided segment's segment ID.
