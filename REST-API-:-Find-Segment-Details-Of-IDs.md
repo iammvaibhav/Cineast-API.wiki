@@ -2,14 +2,7 @@
 Find the segment details for the given segment ids provided in the body.
 
 ## Request Description
-* This request expects a JSON Object containing a list of all ids to search segment details of and its model `IdsModel` is described below.
-```
-IdsModel : Object
-{
-  "ids": Array<String>
-}
-```
-* The `ids` attribute is a JSON array containing all the segment ID to search segment details of.
+* This request expects a JSON Object of type [`IdList`](Objects-Glossary#idlist) which contains a list of all segment ids to search the details of.
 
 ## Example Request using cURL
 ```
@@ -46,9 +39,5 @@ curl -X POST http://localhost:4567/api/v1/find/segments/by/id \
 ```
 
 ## Response Description
-* Response will be a JSON Array with all the segments queried.
+* Response will be a JSON Array with all the result objects of type [`SegmentDescriptor`](Objects-Glossary#segmentdescriptor).
 * If no ```id``` is not found then the response will be an empty array.
-* ```start``` & ```end``` gives the start & end frame of a segment (both inclusive) wherever applicable else they will be 0.
-* ```startabs``` & ```endabs``` gives the start & end time (in s) of a segment wherever applicable else they will be 0.
-* ```sequenceNumber``` as the name suggests, tells the sequence number of the segment.
-* ```count```, for video gives the number of video frames for the segment.
