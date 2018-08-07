@@ -2,49 +2,13 @@
 `Q_SIM`
 
 ## Description
-Executes the similarity-query based on the `QueryComponent` objects provided in the `SimilarityQuery`.
+Executes the similarity-query based on the [`QueryComponent`](Objects-Glossary#querycomponent) objects provided in the [`SimilarityQuery`](Objects-Glossary#similarityquery).
 
-## Request Message Model
-```
-|-----------------------------------------|
-|  SimilarityQuery : Object               |
-|  {                                      |
-|    "containers": Array<QueryComponent>, |
-|    "config": QueryConfig                |
-|  }                                      |
-|-----------------------------------------|
-
-
-QueryComponent : Object
-{
-  "terms": Array<QueryTerm>
-}
-
-QueryTerm : Object
-{
-  "type": QueryTermType
-  "data": String
-  "categories": Array<String>
-}
-
-QueryTermType : Enum
-{
-  IMAGE, AUDIO, MOTION, MODEL3D, LOCATION, TIME, TEXT, TAG
-}
-
-QueryConfig : Object
-{
-  "queryId": String
-  "hints": Array<Hints>
-}
-
-Hints : Enum {
-  exact, inexact, lsh, ecp, mi, pq, sh, va, vaf, vav, sequential, empirical
-}
-```
+## Request Description
+* A [`SimilarityQuery`](Objects-Glossary#similarityquery) message is to be sent for query.
 
 ## Example Request Message
-```
+```json
 {
    "containers":[
       {
@@ -65,7 +29,7 @@ Hints : Enum {
 ```
 
 ## Example Response Messages
-```
+```json
 {
    "queryId":"3bdc0a0e-fb08-4336-acec-6bb1194019ba",
    "messageType":"QR_START"
@@ -168,53 +132,10 @@ Hints : Enum {
 
 ## Response Description
 * The similarity query result will consist of a series of messages.
-* All messages will have `queryId` which will be same as what was in the request if specified or else will be randomly generated.
-* The first message will have a messageType `QR_START` & the last message will have a messageType `QR_END`.
-* A message group consist of 3 messages viz. `QR_SEGMENT`, `QR_OBJECT` & `QR_SIMILARITY` which give results about a particular category (specified in `QR_OBJECT`).
-* It implies that if the categories requested are N in number, total messages which will be recieved will be 3N + 2 (2 for `QR_START` & `QR_END`).
-* `QR_SEGMENT` in a message group will have details about the segments matched within that category in `SegmentDescriptor` objects.
-* `QR_OBJECT` in a message group will have details about the objects for all the segments in `QR_SEGMENT` in `MultimediaObjectDescriptor` objects.
-* `QR_SIMILARITY` in a message group will have details about all the segments along with their matched value & the `category` of this message group.
-
-## Response Message Model
-```
-QueryStart : Object
-{
-  "queryId": String,
-  "messageType": "QR_START"
-}
-
-SegmentQueryResult : Object
-{
-  "content": Array<SegmentDescriptor>,
-  "queryId": String,
-  "messageType": "QR_SEGMENT"
-}
-
-ObjectQueryResult : Object
-{
-  "content": Array<MultimediaObjectDescriptor>,
-  "queryId": String,
-  "messageType": "QR_OBJECT"
-}
-
-SimilarityQueryResult : Object
-{
-  "content": Array<SegmentWeight>,
-  "category: String,
-  "queryId": String,
-  "messageType": "QR_OBJECT"
-}
-
-SegmentWeight : Object
-{
-  "key": String,
-  "value": Float
-}
-
-QueryEnd : Object
-{
-  "queryId": String,
-  "messageType": "QR_END"
-}
-```
+* The first message will be of type [`QueryStart`](Objects-Glossary#querystart) & the last message will be of type [`QueryEnd`](Objects-Glossary#queryend).
+* Between the [`QueryStart`](Objects-Glossary#querystart) & the last message will be of type [`QueryEnd`](Objects-Glossary#queryend) & [`QueryEnd`](Objects-Glossary#queryend) messages, there will be message groups.
+* A message group consist of 3 messages of type viz. [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult), [`ObjectQueryResult`](Objects-Glossary#objectqueryresult) & [`SimilarityQueryResult`](Objects-Glossary#similarityqueryresult) which give results about a particular category (specified in [`SimilarityQueryResult`](Objects-Glossary#similarityqueryresult)).
+* It implies that if the categories specified in the request are N in number, total messages which will be received will be 3N + 2 (2 for [`QueryStart`](Objects-Glossary#querystart) & [`QueryEnd`](Objects-Glossary#queryend)).
+* [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult) in a message group will have details about the segments matched within that category in [`SegmentDescriptor`](Objects-Glossary#segmentdescriptor) objects.
+* [`ObjectQueryResult`](Objects-Glossary#objectqueryresult) in a message group will have details about the objects for all the segments in [`SegmentQueryResult`](Objects-Glossary#segmentqueryresult) in [`MultimediaObjectDescriptor`](Objects-Glossary#multimediaobjectdescriptor) objects.
+* [`SimilarityQueryResult`](Objects-Glossary#similarityqueryresult) in a message group will have details about all the segments along with their matched value & the `category` of this message group.
