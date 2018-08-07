@@ -1,0 +1,1 @@
+Session API provides an interface to extract files by cineast stored locally in the server.
