@@ -1,5 +1,5 @@
 ## Message Type
-`PING`
+[`PING`](Message-Type-Glossary#ping)
 
 ## Description
 Pings the server and returns the status message.
