@@ -16,7 +16,7 @@ curl -X POST http://localhost:4567/api/v1/session/start \
 ```
 
 ## Example Response
-```
+```json
 {
     "validUntil": 1533729867,
     "type": "ADMIN",
